@@ -21,8 +21,56 @@ Once you installed this package _package-lock.json_ will be automatically added 
 npm i -D parcel
 ```
 
+### Step 3 - start localserver
+npx is used for executing a package
+```bash
+npx parcel index.html
+``` 
 
+optional - production build
+```bash
+npx parcel build index.html
+``` 
+### Step 4 - Install react
 
+```bash
+npm i react
+``` 
+
+### Step 5 - Install react-dom
+
+```bash
+npm i react-dom
+``` 
+
+### Step 6 - create .gitignore file & put these files inside it.
+
+```bash
+/node_modules
+/dist
+/.parcel-cache
+``` 
+### Step 7 - import react & react-dom in App.js
+
+```bash
+import React from "react";
+import ReactDOM from "react-dom/client";
+``` 
+### Step 8 - Add type attribute in index.html
+
+```bash
+  <script type="module" src="./App.js"></script>
+``` 
+
+### Step 9 - Install & add browserlist in package.json
+
+```bash
+npm i browserslist
+``` 
+```bash
+  "browserslist": [
+    "last 10 versions"
+``` 
 # Notes for Lecture
 
 Example :-
@@ -66,3 +114,34 @@ npm install
 * All of this get installed in node-modules.
 
 * There are multiple package.json.For eg in node modules search for parcel & in src folder you will get package.json which contains dependencies for parcel.This is called Transitive Dependencies.
+
+## Parcel 
+
+* Dev Build
+* Local Server
+* HMR = Hot Module Replacement
+* File Watching Algorithm - written in C++
+* Caching - Faster Builds
+* Image Optimization
+* Minification
+* Bundling
+* Compress
+* Consistent Hashing
+* Code Splitting
+* Differential Bundling - support older browsers
+* Diagnostic
+* Error Handling
+* HTTPs
+* Tree Shaking - remove unused code
+* Different dev and prod bundles
+
+## Parcel-cache & dist 
+
+* These files get created when you give npx parcel index.html command.
+
+* dist - optimised code by parcel
+
+## Browserlist
+https://browserslist.dev/
+* Extremely important feature which will make sure that app will be runnig for that browserlist.
+* It may work or not work for other browser versions but surely work which is in list.
