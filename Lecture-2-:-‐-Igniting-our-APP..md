@@ -1,5 +1,6 @@
 Welcome to the Food-Ordering-App wiki!
 
+# Steps for the React setup with Parcel.
 
 ### Step 1 - Initialize NPM
 
@@ -19,6 +20,10 @@ Once you installed this package _package-lock.json_ will be automatically added 
 ```bash 
 npm i -D parcel
 ```
+
+
+
+# Notes for Lecture
 
 Example :-
 `"devDependencies": {
