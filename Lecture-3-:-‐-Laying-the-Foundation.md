@@ -23,3 +23,45 @@ npm run build
 
 # Notes
 
+### JSX
+* We can write react without JSX.
+* We are writing JSX just because it is simpler,efficient to write & developer friendly.
+* JSX is not htlml inside js it is html like syntax.
+* We can write inline css, js & html inside JSX.
+* JS Engine does not understand JSX.
+* JSX is transpiled by bundler in our case ny parcel & it is rendered on the browser.
+* Babel is dependency for parcel.
+* Parcel is just a package manager.Babel converts JSX Code into the code which browser understands.
+* Babel is compiler/transpiler for JSX/React code.
+* JSX => React.createElement => ReactElement(JSX objects) => HTML Element which renders on the browser.
+* Always use camelCase in JSX.
+* JSX in singleline dont require brackets.
+* JSX in multiline require brackets.
+```js
+
+const jsheading = (
+ <h1>React using JSX</h1>
+ <h2>Second comment</h2>
+)
+```
+
+### React components
+There are 2 types:-
+1. Class based
+2. Function based
+
+### Functional Components
+* It is normal js function which returns some JSX or React Elements.
+* These both functions are same.
+```js
+const Heading1 = () => {
+  return <h1> Namaste</h1>
+}
+```
+
+```js
+const Heading2 = () => (
+   <h1> Namaste2</h1>
+)
+```
+
