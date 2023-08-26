@@ -188,7 +188,7 @@ const HeadingComponent = () => (
   <>
     <div className="container">
       //{Title()} or
-     //<Title/>
+     //<Title/> or
      //<Title></Title>
       <h1 className="heading">Functional component</h1>
       <div className="container1"></div>
@@ -196,4 +196,37 @@ const HeadingComponent = () => (
   </>
 );
 
+```
+
+### How to write react elelment inside functional component
+
+```js
+const title = <h1 className="head">react elelment</h1>;
+
+const HeadingComponent = () => (
+  <>
+    <div className="container">
+      {title}
+      <h1 className="heading">Functional component</h1>
+      <div className="container1"></div>
+    </div>
+  </>
+);
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+
+root.render(<HeadingComponent />
+```
+
+### How to write react element inside react element?
+
+```js
+const element = <span>react element 0</span>;
+const title = (
+  <h1 className="head">
+    react elelment
+    <br />
+    {element}
+  </h1>
+);
 ```
