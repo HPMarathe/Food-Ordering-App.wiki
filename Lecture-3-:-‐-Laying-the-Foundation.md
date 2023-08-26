@@ -52,7 +52,9 @@ There are 2 types:-
 
 ### Functional Components
 * It is normal js function which returns some JSX or React Elements.
+* Always start naming with capital letters.
 * These both functions are same.
+
 ```js
 const Heading1 = () => {
   return <h1> Namaste</h1>
@@ -64,4 +66,44 @@ const Heading2 = () => (
    <h1> Namaste2</h1>
 )
 ```
+### Rendering a Element
 
+```js
+root.render(heading)
+```
+
+### Rendering a Component
+
+```js
+root.render(<Heading component/>)
+```
+### What is Component Composition?
+Component inside component.
+
+Here we are giving Title inside Headingcomponent.
+```js
+import React from "react";
+import ReactDOM from "react-dom/client";
+
+const Title = () => (
+  <h1 className="head" tabIndex="5">
+    Welcome using JSX
+  </h1>
+);
+
+const HeadingComponent = () => (
+  <>
+    <div className="container">
+      <Title />
+      <h1 className="heading">Functional component</h1>
+      <div className="container1"></div>
+    </div>
+  </>
+);
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+
+root.render(<HeadingComponent />);
+
+
+```
