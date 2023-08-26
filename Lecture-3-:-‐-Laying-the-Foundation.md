@@ -15,7 +15,6 @@ To run in Development Mode
 ```bash
 npm start
 ```
-
 To run in Production Mode
 ```bash
 npm run build
@@ -156,5 +155,45 @@ const HeadingComponent = () => (
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 root.render(<HeadingComponent />);
+
+```
+
+
+### JSX protects website from cross side scripting attack.
+
+Here data in JSX we injecting as js could be having mallicious files.
+
+So these Js code is sanitized by JSX before executing.
+```js
+const Heading = () => (
+  <h1 className="head" tabIndex="5">
+    {data}
+  </h1>
+);
+
+```
+
+###Ways to write functional component in react.
+
+```js
+
+const Title = () => (
+  <h1 className="head" tabIndex="5">
+    Welcome using JSX
+  </h1>
+);
+
+
+const HeadingComponent = () => (
+  <>
+    <div className="container">
+      //{Title()} or
+     //<Title/>
+     //<Title></Title>
+      <h1 className="heading">Functional component</h1>
+      <div className="container1"></div>
+    </div>
+  </>
+);
 
 ```
