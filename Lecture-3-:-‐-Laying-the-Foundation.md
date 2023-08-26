@@ -173,7 +173,7 @@ const Heading = () => (
 
 ```
 
-###Ways to write functional component in react.
+### Ways to write functional component in react.
 
 ```js
 
