@@ -36,11 +36,10 @@ const RestaurantCard = () => {
 };
 ```
 
-### Props
+### Props(Properties)
 
-It is properties.
 They are arguments to a function.
-Props are received as objects.
+Props are received as objects.If you do console.log(props) then you will get an object.
 
 ```js
 const RestaurantCard = (props) => {
@@ -61,8 +60,5 @@ const Body = () => {
   );
 };
 
-```
 
-```js
-![]("C:\Users\marat\OneDrive\Pictures\console.log(props).png")
-```
+
