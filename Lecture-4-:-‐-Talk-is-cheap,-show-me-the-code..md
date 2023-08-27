@@ -17,6 +17,76 @@
  *  - Address
  *  - Contact
 
+### Step 2 :- Created Header 
+
+```js
+const Header = () => {
+  return (
+    <div className="header">
+      <div className="logo-container">
+        <img
+          className="logo"
+          src="https://marketplace.canva.com/EAFWlQ4Qej8/1/0/1600w/canva-cute-simple-circle-arch-burger-restaurant-food-logo-Uw2gWn06qcA.jpg"
+          alt=""
+        />
+      </div>
+      <div className="nav-items">
+        <ul>
+          <li>Home</li>
+          <li>About Us</li>
+          <li>Contact us</li>
+          <li>Cart</li>
+        </ul>
+      </div>
+    </div>
+  );
+};
+```
+
+### Add styling for header
+```css
+header {
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid black;
+}
+
+
+.logo{
+width: 150px;
+}
+
+```
+### Creating Body & putting it in AppLayout
+
+```js
+const Body = () => {
+  return (
+    <div className="body">
+      <div className="search">Search</div>
+      <div className="res-container">
+        {resList.map((restaurant) => (
+          <RestaurantCard key={restaurant.info.id} resData={restaurant} />
+        ))}
+      </div>
+    </div>
+  );
+};
+const AppLayout = () => {
+  return (
+    <div className="app">
+      <Header />
+      <Body />
+    </div>
+  );
+};
+```
+
+### Creating css for body 
+```css
+
+
+```
 # Notes
 
 ### Different ways to give style in JSX
