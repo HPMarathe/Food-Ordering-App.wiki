@@ -116,3 +116,12 @@ const RestaurantCard = ({ resName, cuisine }) => {
       </div>
 
 ```
+
+### Why do we use keys in map function?
+
+Suppose we have card-container & we have multiple children as restaurantcards.
+React optimises its render cycle if you give keys.
+
+Components of same level should have unique ids because if we tried to add new element in between then oly the added element will render.
+
+If we dont give any keys & here if added any new element, all of the elelments will re-render again.This will affect the performance of the app.
