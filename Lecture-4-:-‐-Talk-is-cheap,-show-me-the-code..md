@@ -99,4 +99,6 @@ const RestaurantCard = ({ resName, cuisine }) => {
 };
 
 ```
+### optional chaining in js
 
+![](https://media.geeksforgeeks.org/wp-content/uploads/20200615205015/Capture5.PNG)
