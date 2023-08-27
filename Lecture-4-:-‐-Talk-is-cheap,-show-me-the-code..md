@@ -56,6 +56,18 @@ header {
 width: 150px;
 }
 
+.nav-items > ul 1{
+    padding: 0px 20px;
+font-size: 24px;
+    display: flex;
+    list-style-type:none ;
+}
+
+.nav-items>ul>li{
+    padding: 10px;
+    margin: 10px;
+}
+
 ```
 ### Creating Body & putting it in AppLayout
 
@@ -84,7 +96,33 @@ const AppLayout = () => {
 
 ### Creating css for body 
 ```css
+res-card {
+    padding: 5px;
+    width:200px;
+    height: 400px;
+    margin: 5px;
 
+}
+
+
+.res-card:hover{
+    border: 1px solid black;
+    cursor: pointer;
+}
+.search {
+    padding: 10px;
+}
+
+.res-logo{
+    width: 100%;
+}
+
+.res-container{
+    display: flex;
+    flex-wrap: wrap;
+  
+
+}
 
 ```
 # Notes
