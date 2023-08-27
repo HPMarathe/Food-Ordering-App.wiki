@@ -38,15 +38,28 @@ const RestaurantCard = () => {
 
 ### Props(Properties)
 
-They are arguments to a function.
-Props are received as objects.If you do console.log(props) then you will get an object.
+* They are arguments to a function.
+* Whenever you want to render dynamic data you should  use props.
+* Props are received as objects.If you do console.log(props) then you will get an object.
 
 ```js
 const RestaurantCard = (props) => {
   console.log(props);
   return (
-  )
-}
+    <div className="res-card" style={{ backgroundColor: "lightgray" }}>
+      <img
+        className="res-logo"
+        src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/gz0iur8fzk8kr2nbzagq"
+        alt=""
+      />
+      <h3>{props.resName}</h3>
+      <h4>{props.cuisine}</h4>
+      <h4>4.1 stars</h4>
+      <h4>38 minutes</h4>
+    </div>
+  );
+};
+
 
 const Body = () => {
   return (
