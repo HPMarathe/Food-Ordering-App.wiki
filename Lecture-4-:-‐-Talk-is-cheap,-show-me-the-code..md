@@ -72,6 +72,31 @@ const Body = () => {
     </div>
   );
 };
+```
 
+How to destructure props on the fly?
 
+Here we are basically destructuring the object.
+```
+const { resName, cuisine } = props
+```
+```js
+const RestaurantCard = ({ resName, cuisine }) => {
+  // console.log(props);
+  return (
+    <div className="res-card" style={{ backgroundColor: "lightgray" }}>
+      <img
+        className="res-logo"
+        src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/gz0iur8fzk8kr2nbzagq"
+        alt=""
+      />
+      <h3>{resName}</h3>
+      <h4>{cuisine}</h4>
+      <h4>4.1 stars</h4>
+      <h4>38 minutes</h4>
+    </div>
+  );
+};
+
+```
 
