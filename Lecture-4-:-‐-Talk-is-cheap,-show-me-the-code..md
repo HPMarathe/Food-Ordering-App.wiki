@@ -102,3 +102,17 @@ const RestaurantCard = ({ resName, cuisine }) => {
 ### optional chaining in js
 
 ![](https://media.geeksforgeeks.org/wp-content/uploads/20200615205015/Capture5.PNG)
+
+### Using Array.map() fuction 
+
+* Here we are mapping all of the restaurants from reslist one by one.
+* We are giving restaurant in the callback to map.You can use any name in that place.Just  make sure you give same name in mapping dynamic data.In this we are giving value as restaurant for key resData.
+
+```js
+      <div className="res-container">
+        {resList.map((restaurant) => (
+          <RestaurantCard key={restaurant.info.id} resData={restaurant} />
+        ))}
+      </div>
+
+```
