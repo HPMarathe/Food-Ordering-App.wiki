@@ -40,13 +40,15 @@ no diffference. you can use anything.
 ### Types of export & import
 
 1. Default export
-in one file you can give only 1 default export.
+
+In one file you can give only 1 default export.
 ```js
 export default Component;
 
 import Component from "path";
 ```
 2. Named export
+
 This is used when we are exporting multiple components from the file.
 
 ```js
