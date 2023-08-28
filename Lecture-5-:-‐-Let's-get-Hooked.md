@@ -22,7 +22,7 @@ export default Header;
 import Header from "./components/Header";
 
 //There are 2 ways to import
-//2nd day
+//2nd way
 import Header from "./components/Header.js";
 ```
 # Notes
