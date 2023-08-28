@@ -25,6 +25,9 @@ import Header from "./components/Header";
 //2nd way
 import Header from "./components/Header.js";
 ```
+### Never hardcode the data in your component file.
+
+make utils folder & create constants.js file
 # Notes
 
 ### Folder Structure
@@ -33,3 +36,22 @@ All of the main code is kept in src folder.
 
 ### Js vs jsx extention
 no diffference. you can use anything.
+
+### Types of export & import
+
+1. Default export
+in one file you can give only 1 default export.
+```js
+export default Component;
+
+import Component from "path";
+```
+2. Named export
+This is used when we are exporting multiple components from the file.
+
+```js
+
+export const Component;
+
+import {Component} from "path";
+```
