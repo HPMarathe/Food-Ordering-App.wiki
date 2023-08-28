@@ -53,6 +53,10 @@ no diffference. you can use anything.
 1. Default export
 
 * In one file you can give only 1 default export.
+* If you give multiple default import you will get following error.
+`A module cannot have multiple default exports.ts(2528)
+mockdata.js(839, 15): Another export default is here.`
+
 ```js
 export default Component;
 
