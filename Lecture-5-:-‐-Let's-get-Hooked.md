@@ -27,7 +27,18 @@ import Header from "./components/Header.js";
 ```
 ### Never hardcode the data in your component file.
 
-make utils folder & create constants.js file
+* make utils folder 
+* create constants.js & give named export for logo & cdn url.
+```js
+export const LOGO_URL =
+  "https://marketplace.canva.com/EAFWlQ4Qej8/1/0/1600w/canva-cute-simple-circle-arch-burger-restaurant-food-logo-Uw2gWn06qcA.jpg";
+
+export const CDN_URL =
+  "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/";
+
+```
+* create mockData.js file & paste all of resList data & export it.
+
 # Notes
 
 ### Folder Structure
