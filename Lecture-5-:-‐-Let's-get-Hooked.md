@@ -82,12 +82,14 @@ Because it is faster in dom manipulation.
 
 ## Intro to React Hooks
 * Hooks are the normal js utility functions.
+* React makes this dom operation/manipulation superfast & efficient.Thats why this large applications of react are superfast.
 
 ### usestate Hook
 
 https://react.dev/reference/react/useState
 * usestate is a local state variable.
 * It maintains state of the function.
+
 * **Whenever a state variable changes react will rerender the component**
 
 
@@ -96,3 +98,9 @@ import usestate as Named Import
 import { useState } from 'react';
 
 ````
+
+
+## How react work Behind the scenes.
+
+### Reconsilliation Algorithm (React Fiber)
+
