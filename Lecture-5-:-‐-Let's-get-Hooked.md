@@ -88,6 +88,9 @@ Because it is faster in dom manipulation.
 https://react.dev/reference/react/useState
 * usestate is a local state variable.
 * It maintains state of the function.
+* **Whenever a state variable changes react will rerender the component**
+
+
 import usestate as Named Import
 ````js
 import { useState } from 'react';
