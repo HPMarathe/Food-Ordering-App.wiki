@@ -39,6 +39,8 @@ export const CDN_URL =
 ```
 * create mockData.js file & paste all of resList data & export it.
 
+
+
 # Notes
 
 ### Folder Structure
@@ -72,3 +74,22 @@ export const Component;
 
 import {Component} from "path";
 ```
+
+
+### Why react is fast?
+
+Because it is faster in dom manipulation.
+
+## Intro to React Hooks
+* Hooks are the normal js utility functions.
+
+### usestate Hook
+
+https://react.dev/reference/react/useState
+* usestate is a local state variable.
+* It maintains state of the function.
+import usestate as Named Import
+````js
+import { useState } from 'react';
+
+````
