@@ -38,9 +38,22 @@ export const CDN_URL =
 
 ```
 * create mockData.js file & paste all of resList data & export it.
+* create RestaurantCard.js & paste the card logic in it & export it.
 
+### Implementing usestate in Body.js
 
+* Import useState as named import & also import resList as default import.
 
+```js
+import { useState } from "react";
+import resList from "../utils/mockdata";
+```
+
+* Create state variable in react & give default value as resList.
+
+```js
+  const [listOfRestaurants, setListOfRestaurants] = useState(resList);
+```
 # Notes
 
 ### Folder Structure
