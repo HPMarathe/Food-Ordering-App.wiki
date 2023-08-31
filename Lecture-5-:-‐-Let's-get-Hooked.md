@@ -54,6 +54,35 @@ import resList from "../utils/mockdata";
 ```js
   const [listOfRestaurants, setListOfRestaurants] = useState(resList);
 ```
+
+* Create filtering logic & use set hook to re-render the value.
+```js
+      <div className="filter">
+        <button
+          className="filter-btn"
+          onClick={() => {
+            const filteredList = listOfRestaurants.filter(
+              (res) => res.info.avgRating > 4.2
+            );
+            setListOfRestaurants(filteredList);
+          }}
+        >
+          Top rated restaurant
+        </button>{" "}
+      </div>
+
+```
+### Map over the listOfRestaurants for updated value.
+```js
+      <div className="res-container">
+        {/* map over listOfRestaurants variable because it is getting tracked by react & will update the value after rerendering */}
+        {listOfRestaurants.map((restaurant) => (
+          <RestaurantCard key={restaurant.info.id} resData={restaurant} />
+        ))}
+      </div>
+
+```
+ 
 # Notes
 
 ### Folder Structure
