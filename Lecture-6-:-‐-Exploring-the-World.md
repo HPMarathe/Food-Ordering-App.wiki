@@ -125,10 +125,77 @@ here calling an API For fetching restaurants instead of using hardcoded value(re
 * We will prefer the 2nd way to call an api as it will give good user experience.
 * Rerendering in the 2nd way is not much of an issue as in react rendering is effficient & fast.That is what react is known for.
 
+### CORS Extension
 
 ### Shimmer UI 
 * shimmmering is done for a good user experience.
 * It is a skeleton for a website. 
 *  loads  --> Rendering the shimmer UI --> API(after 500 ms will get response) --> Rerender the result
 
+### What is conditional Rendering.
+Rendering base on conditions
+```js
+
+if (listOfRestaurants?.length == 0) {
+    return <Shimmer />;
+  }
+
+  return (
+    <div className="body">
+      <div className="filter">
+        <button
+          className="filter-btn"
+          onClick={() => {
+            const filteredList = listOfRestaurants.filter(
+              (res) => res.info.avgRating > 4.2
+            );
+            setListOfRestaurants(filteredList);
+          }}
+        >
+          Top rated restaurant
+        </button>{" "}
+      </div>
+      <div className="res-container">
+        {/* map over listOfRestaurants variable because it is getting tracked by react & will update the value after rerendering */}
+        {listOfRestaurants.map((restaurant) => (
+          <RestaurantCard key={restaurant.info.id} resData={restaurant} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+```
+
+with using ternary operator.
+
+```js
+ //Using ternary operator
+  return listOfRestaurants?.length == 0 ? (
+    <Shimmer />
+  ) : (
+    <div className="body">
+      <div className="filter">
+        <button
+          className="filter-btn"
+          onClick={() => {
+            const filteredList = listOfRestaurants.filter(
+              (res) => res.info.avgRating > 4.2
+            );
+            setListOfRestaurants(filteredList);
+          }}
+        >
+          Top rated restaurant
+        </button>{" "}
+      </div>
+      <div className="res-container">
+        {/* map over listOfRestaurants variable because it is getting tracked by react & will update the value after rerendering */}
+        {listOfRestaurants.map((restaurant) => (
+          <RestaurantCard key={restaurant.info.id} resData={restaurant} />
+        ))}
+      </div>
+    </div>
+  );
+};
+```
   
