@@ -1,3 +1,62 @@
+# Steps
+
+### Calling an API
+here calling an API For fetching restaurants instead of using hardcoded value(resList)
+
+### Importing & Adding useEffect in Body.js 
+
+* Import useEffect as named import.
+* Putting console.log in useEffect & in body to check which is printed first.
+* First output will be "body render" as first all of the body component will render & then "useeffect called" because useEffect is called after the render cycle for body component is completed. 
+ 
+
+```js
+import { useEffect, useState } from "react";
+import resList from "../utils/mockdata";
+import RestaurantCard from "./RestaurantCard";
+
+const Body = () => {
+  const [listOfRestaurants, setListOfRestaurants] = useState(resList);
+
+  useEffect(() => {
+    console.log("useeffect called.");
+  }, []);
+
+  console.log("body render");
+  return (
+    <div className="body">
+      <div className="filter">
+        <button
+          className="filter-btn"
+          onClick={() => {
+            const filteredList = listOfRestaurants.filter(
+              (res) => res.info.avgRating > 4.2
+            );
+            setListOfRestaurants(filteredList);
+          }}
+        >
+          Top rated restaurant
+        </button>{" "}
+      </div>
+      <div className="res-container">
+        {/* map over listOfRestaurants variable because it is getting tracked by react & will update the value after rerendering */}
+        {listOfRestaurants.map((restaurant) => (
+          <RestaurantCard key={restaurant.info.id} resData={restaurant} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Body;
+
+```
+
+On the console you will get output like this
+```console 
+body render
+useeffect called
+```
 # Notes
 
 ### Monolith vs Microservice Architecture
@@ -21,6 +80,20 @@
 ### How will these sevices deployed & then interact with each other in microservice?
 On different ports you can deploy different services.All of this services will be mapped to same url.For interaction they will call a different api/port.
 
+## Intro to useEffect
+If you want to do something after render cycle you should put it in usEffect.
 
-Which one is better?
-Depends on your use case.
+### Syntax of useEffect
+
+* useEffect takes a callback function & dependency array.
+* This callback function is called when the render cycle for that component is completed.
+* Dependency Array
+```js
+  useEffect(() => {
+    console.log("useeffect called.");
+  }, []);
+
+```
+
+
+  
