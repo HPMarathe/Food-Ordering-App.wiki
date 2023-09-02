@@ -1,8 +1,5 @@
 # Steps
 
-### Calling an API
-here calling an API For fetching restaurants instead of using hardcoded value(resList)
-
 ### Importing & Adding useEffect in Body.js 
 
 * Import useEffect as named import.
@@ -57,6 +54,31 @@ On the console you will get output like this
 body render
 useeffect called
 ```
+### Logic for fetching data
+```js
+useEffect(() => {
+    fetchData();
+  }, []);
+
+  //creating a function which will fetch data from API.
+  //fetch is an API provided by browser which give apromise.Because of this we have to use async await.we can also use .then.
+  const fetchData = async () => {
+    const data = await fetch(
+      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=19.1370256&lng=72.8549697&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING"
+    );
+
+    const json = await data.json();
+    console.log(json);
+    // loads  --> Rendering  --> calling API(after 500 ms will get response) --> Rerender the result from live API.
+    //setListOfRestaurant is responsible for Rerender the result from live API.
+    setListOfRestaurants(
+      json?.data?.cards[2]?.card?.card?.gridElements?.infoWithStyle?.restaurants
+    );
+  };
+```
+
+
+
 # Notes
 
 ### Monolith vs Microservice Architecture
@@ -95,5 +117,18 @@ If you want to do something after render cycle you should put it in usEffect.
 
 ```
 
+### Calling an API
+here calling an API For fetching restaurants instead of using hardcoded value(resList)
+* There are 2 ways to call an API.
+  1. loads  --> API(after 500 ms will get response) --> Render the result
+  2. loads  --> Rendering the default layout --> API(after 500 ms will get response) --> Rerender the result
+* We will prefer the 2nd way to call an api as it will give good user experience.
+* Rerendering in the 2nd way is not much of an issue as in react rendering is effficient & fast.That is what react is known for.
+
+
+### Shimmer UI 
+* shimmmering is done for a good user experience.
+* It is a skeleton for a website. 
+*  loads  --> Rendering the shimmer UI --> API(after 500 ms will get response) --> Rerender the result
 
   
