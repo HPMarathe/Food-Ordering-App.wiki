@@ -162,7 +162,9 @@ const Body = () => {
 ```
 
 *Mapping out on filteredRestaurants instead of listOfRestaurants
+
 listOfRestaurants - using this variable to store all of the restaurants.so that we can filter out any results we want.
+
 filteredRestaurants - using this variable to render all of the filtered restaurants.
 
 ```js
@@ -175,6 +177,7 @@ filteredRestaurants - using this variable to render all of the filtered restaura
 ```
 
 * Improving button logic
+
 setFilteredRestaurants instead of setListOfRestaurants
 
 ```js
@@ -190,7 +193,24 @@ setFilteredRestaurants instead of setListOfRestaurants
           >
             Search
           </button>
+```
 
+### Changing the filter logic 
+
+setFilteredRestaurants instead of setListOfRestaurants
+```js
+        <button
+          className="filter-btn"
+          onClick={() => {
+            const filteredList = listOfRestaurants.filter(
+              (res) => res.info.avgRating > 4.2
+            );
+            setFilteredRestaurants(filteredList);
+          }}
+        >
+          Top rated restaurant
+        </button>{" "}
+      </div>
 ```
 # Notes
 
