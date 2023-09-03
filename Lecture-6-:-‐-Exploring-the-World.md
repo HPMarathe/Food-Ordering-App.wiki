@@ -331,4 +331,43 @@ with using ternary operator.
   );
 };
 ```
+
+### How much times the body will render when you are typing something in search input?
+
+It will render after every single word you typed or removed from input.
+```js
+
+const Body = () => {
   
+  // Whenever state variables update, react triggers a reconciliation cycle(re-renders the component
+  console.log(" Body rendered");
+  //Using ternary operator
+  return listOfRestaurants?.length == 0 ? (
+    <Shimmer />
+  ) : (
+    <div className="body">
+      <div className="filter">
+        <div className="search">
+          //here i am giving input for checking how much time body is getting rendered.
+          <input
+            type="text"
+            className="search-box"
+            value={searchText}
+            onChange={(e) => {
+              setSearchText(e.target.value);
+            }}
+          />
+          <button
+            onClick={() => {
+              //writing logic for filteredRestaurant - always filtering from all restaurants
+              //using .inclues so if you search for one word it will give results for that word.
+              const filteredRestaurant = listOfRestaurants.filter((res) =>
+                res?.info?.name.toLowerCase().includes(searchText.toLowerCase())
+              );
+              setFilteredRestaurants(filteredRestaurant);
+            }}
+          >
+            Search
+          </button>
+        </div>
+```
