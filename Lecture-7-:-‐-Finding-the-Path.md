@@ -137,7 +137,7 @@ statusText
 
 ```
 
-### Outlet
+### Configuring children components & Outlet
 
 Even now if we are gong on http://localhost:1234/about you can notoce that all of the components such as header, footer are not there.
 For this you want to create a children in root(/) path & give outlet in appLayout.
@@ -182,6 +182,32 @@ const AppLayout = () => {
 };
 
 ```
+
+### Navigating to new/other pages without reload the page.
+
+* this anchor tag refreshes the page.
+```js
+          <li>
+            <a href="/about">About Us</a>
+          </li>
+
+```
+
+* React dom provides link so that the page will not reload it will only refresh the component.
+* Everything in react is just components & it never reload the page that is why react is single page application.
+```js
+        <ul>
+          <li>
+            <Link to="/"> Home</Link>
+          </li>
+          <li>
+            <Link to="/about">About Us</Link>
+          </li>
+          <li>
+            <Link to="/contact">Contact Us</Link>
+          </li>
+
+```
 # Notes
 
 ### useeeffect
@@ -207,3 +233,7 @@ if (){
 ```
 
 * useState is meant for higher level.Always create it on top.
+
+### 2 Types of routing
+1. Server side routing  - if click on anchor tag it makes network call & it reloads the page & take data from server. 
+2. Client side routing - does not make network call. It fetches all of the code once & in between it is just changing he component.
