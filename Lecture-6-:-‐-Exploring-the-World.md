@@ -77,8 +77,121 @@ useEffect(() => {
   };
 ```
 
+### creating search functionality
+* Because we are putting value="" we cannot change the input value.
 
+```js
+        <div className="search">
+          <input
+            type="text"
+            className="search-box"
+            value=""
+            }}
+          />
+          <button> Search </button>
+```
 
+* Implementing state variable.
+
+created searchText state variable & putting value={searchText}.
+
+Also implemented onchange to setSearchText so that we can dynamically change value.
+
+```js
+const Body = () => {
+
+  const [searchText, setSearchText] = useState("");
+
+return listOfRestaurants?.length == 0 ? (
+    <Shimmer />
+  ) : (
+    <div className="body">
+      <div className="filter">
+        <div className="search">
+          <input
+            type="text"
+            className="search-box"
+            value={searchText}
+            onChange={(e) => {
+              setSearchText(e.target.value);
+            }}
+          />
+```
+
+* Implemented button logic 
+
+```js
+          <button
+            onClick={() => {
+              //writing logic for filteredRestaurant - always filtering from all restaurants
+              //using .inclues so if you search for one word it will give results for that word.
+              const filteredRestaurant = listOfRestaurants.filter((res) =>
+                res?.info?.name.toLowerCase().includes(searchText.toLowerCase())
+              );
+              setListOfRestaurants(filteredRestaurant);
+            }}
+          >
+            Search
+          </button>
+```
+* creating a separate state variable for filtering restaurant
+```js
+const Body = () => {
+  const [filteredRestaurants, setFilteredRestaurants] = useState([]);
+```
+
+* setting state variable for filtering restaurant - setFilteredRestaurants
+```js
+  const fetchData = async () => {
+    const data = await fetch(
+      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=19.1370256&lng=72.8549697&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING"
+    );
+
+    const json = await data.json();
+    console.log(json);
+    // loads  --> Rendering  --> calling API(after 500 ms will get response) --> Rerender the result from live API.
+    //setListOfRestaurant is responsible for Rerender the result from live API.
+    setListOfRestaurants(
+      json?.data?.cards[2]?.card?.card?.gridElements?.infoWithStyle?.restaurants
+    );
+    setFilteredRestaurants(
+      json?.data?.cards[2]?.card?.card?.gridElements?.infoWithStyle?.restaurants
+    );
+  };
+
+```
+
+*Mapping out on filteredRestaurants instead of listOfRestaurants
+listOfRestaurants - using this variable to store all of the restaurants.so that we can filter out any results we want.
+filteredRestaurants - using this variable to render all of the filtered restaurants.
+
+```js
+          <div className="res-container">
+        {/* map over filteredRestaurants variable as first time in the variable both filteredRestaurants & listOfRestaurants are same but if we filtered it for any result then it should render the filtered results*/}
+        {filteredRestaurants?.map((restaurant) => (
+          <RestaurantCard key={restaurant.info.id} resData={restaurant} />
+        ))}
+      </div>
+```
+
+* Improving button logic
+setFilteredRestaurants instead of setListOfRestaurants
+
+```js
+          <button
+            onClick={() => {
+              //writing logic for filteredRestaurant - always filtering from all restaurants
+              //using .inclues so if you search for one word it will give results for that word.
+              const filteredRestaurant = listOfRestaurants.filter((res) =>
+                res?.info?.name.toLowerCase().includes(searchText.toLowerCase())
+              );
+              setFilteredRestaurants(filteredRestaurant);
+            }}
+          >
+            Search
+          </button>
+
+```
 # Notes
 
 ### Monolith vs Microservice Architecture
