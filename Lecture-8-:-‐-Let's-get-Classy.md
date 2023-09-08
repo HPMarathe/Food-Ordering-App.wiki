@@ -347,6 +347,11 @@ export default UserClass;
 
 ```
 
+###   componentDidUpdate 
+
+###   componentWillUnmount
+
+### useeffect
 
 # Notes
 
