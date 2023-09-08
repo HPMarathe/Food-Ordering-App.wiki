@@ -195,4 +195,162 @@ class UserClass extends React.Component {
 export default UserClass;
 
 ```
+
+
+### render order
+
+```console
+ parent constructor
+ parent render
+ first Child Constructor
+ first Child render
+ subChild Constructor
+ subChild render
+ second Child Constructor
+ second Child render
+ subChild Constructor
+ subChild render
+ subChild componentdidmount
+ first Child componentdidmount
+ subChild componentdidmount
+ second Child componentdidmount
+ parent component did mount
+```
+
+About.js
+```js
+import React from "react";
+import UserClass from "./UserClass";
+
+class About extends React.Component {
+  constructor(props) {
+    super(props);
+    console.log("parent constructor");
+  }
+
+  componentDidMount() {
+    console.log("parent component did mount");
+  }
+  render() {
+    console.log("parent render");
+    return (
+      <div>
+        <h1>About class</h1>
+        <UserClass name={"first "} location={"mumbai"} />
+        <UserClass name={"second "} location={"mumbai"} />
+      </div>
+    );
+  }
+}
+
+export default About;
+
+```
+
+Userclass.js
+```js
+import React from "react";
+import Todo from "./Todo";
+
+class UserClass extends React.Component {
+  constructor(props) {
+    super(props);
+    console.log(this.props.name + "Child Constructor");
+  }
+
+  componentDidMount() {
+    console.log(this.props.name + "Child componentdidmount");
+  }
+  render() {
+    console.log(this.props.name + "Child render");
+
+    const { name, location } = this.props;
+    return (
+      <div className="user-card">
+        <h2>Name : {name}</h2>
+        <h3> location : {location}</h3>
+        <h4>contact @hrushikesh</h4>
+        <Todo />
+      </div>
+    );
+  }
+}
+
+export default UserClass;
+
+```
+
+Todo.js
+```js
+import React from "react";
+
+class Todo extends React.Component {
+  constructor(props) {
+    super(props);
+    console.log("subChild Constructor");
+  }
+
+  componentDidMount() {
+    console.log("subChild componentdidmount");
+  }
+  render() {
+    console.log("subChild render");
+
+    return <h1>ok</h1>;
+  }
+}
+
+export default Todo;
+```
+
+### How to fetch api in class based component?
+```js
+import React from "react";
+
+class UserClass extends React.Component {
+  constructor(props) {
+    super(props);
+    // console.log(this.props.name + "Child Constructor");
+    this.state = {
+      userInfo: {
+        name: "Dummy",
+        location: "Default",
+      },
+    };
+  }
+
+  async componentDidMount() {
+    // console.log(this.props.name + "Child componentdidmount");
+    const data = await fetch("https://api.github.com/users/HPMarathe");
+    const json = await data.json();
+    console.log(json);
+    this.setState({
+      userInfo: json,
+    });
+  }
+
+  render() {
+    // console.log(this.props.name + "Child render");
+
+    const { login, avatar_url } = this.state.userInfo;
+    return (
+      <div className="user-card">
+        <img src={avatar_url} />
+        <h2>Login : {login}</h2>
+        <h4>contact @hrushikesh</h4>
+      </div>
+    );
+  }
+}
+
+export default UserClass;
+
+```
+
+
 # Notes
+
+
+### React Lifecycle methods
+
+https://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/
