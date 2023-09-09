@@ -93,7 +93,65 @@ const Header = () => {
           <li>
 
 ```
+## Lazy loading
 
+### Creating Grocery component
+
+```js
+import React from "react";
+
+const Grocery = () => {
+  return (
+    <>
+      <h1>Instamart</h1>
+      <h1>Our grocery's online store like Instamart</h1>
+    </>
+  );
+};
+
+export default Grocery;
+```
+
+### Importing as lazy component
+```js
+import React, { Suspense, lazy } from "react";
+
+const Grocery = lazy(() => import("./components/Grocery"));
+```
+
+### Use suspense while rendering in element in App.js
+
+```js
+  const appRouter = createBrowserRouter([
+  {
+    path: "/",
+    element: <AppLayout />,
+    errorElement: <Error />,
+    children: [
+      {
+        path: "/",
+        element: <Body />,
+      },    
+      {
+        path: "/grocery",
+        element: (
+          <Suspense fallback={<h1>Loading ....</h1>}>
+            <Grocery />
+          </Suspense>
+        ),
+      }
+    ],
+  },
+]);
+```
+
+### Theory of Lazyloading
+ It is also called as Chunking, Code Splitting, Dynamic Bundling, lazy Loading, on demand loading, dynamic imoprt.
+#### Why to use?
+* Take an example of Makemytrip.It is a big web app which consists of different segments such as hotel , train , bus bookings etc.
+* If you keep all of these code in single js file.The file will become very big.This big file will take more time to load & app will become slow.
+* For this reson we bundle different js files according to need as if you click on hotel it will only bundle the hote.js code.
+* This is the basic functionality of bundler that is to bundle all of  the code in single js file.You can check on browser ==> network ===> js
 # Notes
 
 ### Single responsibility principle
