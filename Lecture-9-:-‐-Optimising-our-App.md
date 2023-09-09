@@ -83,15 +83,10 @@ export default useOnlineStatus;
 import useOnlineStatus from "../utils/useOnlineStatus";
 
 const Header = () => {
-  const [loginBtn, setLoginBtn] = useState("login");
-
   const onlineStatus = useOnlineStatus();
 
   return (
-    <div className="header">
-      <div className="logo-container">
-        <img className="logo" src={LOGO_URL} alt="" />
-      </div>
+    <div className="header">    
       <div className="nav-items">
         <ul>
           <li>Online status: {onlineStatus ? "✅" : "🔴"}</li>
