@@ -26,6 +26,74 @@ export default appStore;
 
 ```
 
+### Step 2.2 - Giving Provider in App.js
+```js
+import { Provider } from "react-redux";
+
+const AppLayout = () => {
+  return (
+    <Provider store={appStore}>
+      <div className="app">
+        <Header />
+        <Outlet />
+      </div>
+    </Provider>
+  );
+};
+
+```
+
+### Step 2.3 - Creating cartSlice
+keeeping it in utils
+cartSlice.js
+```js
+import { createSlice } from "@reduxjs/toolkit";
+
+//createslice will take a config.This config will have a name,initialstate,reducers .Initialstate is an object.It will have an items which will be intially empty.Reducers is object.It will take different types of actions.eg additem,clearcart.Each action will have a reducer function.
+
+const cartSlice = createSlice({
+  name: "cart",
+  initialState: {
+    items: [],
+  },
+  reducers: {
+    addItem: (state, action) => {
+      state.items.push(action.payload);
+    },
+    removeItem: (state) => {
+      state.items.pop();
+    },
+    clearCart: (state) => {
+      state.items.length = 0;
+      //state = [] . This will not work.
+    },
+  },
+});
+//export actions & reducer.
+export const { addItem, removeItem, clearCart } = cartSlice.actions;
+
+export default cartSlice.reducer;
+
+```
+
+### Step 2.4 - Adding cartSlice to store
+
+
+appStore.js
+```js
+import { configureStore } from "@reduxjs/toolkit";
+import cartReducer from "./cartSlice";
+
+const appStore = configureStore({
+  reducer: {
+    cart: cartReducer,
+  },
+});
+
+export default appStore;
+
+```
+
 # Notes
 
 ### Redux
