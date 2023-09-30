@@ -1,3 +1,31 @@
+# Steps
+ Redux Toolkit
+  - Install @reduxjs/toolkit and react-redux
+  - Build our store
+  - Connect our store to our app
+  - Slice (cartSlice)
+  - dispatch(action)
+  - Selector
+
+
+## Steps 1 - Installing redux-toolkit & react-redux
+```bash
+npm install @reduxjs/toolkit
+npm install react-redux
+```
+
+## Steps 2 - Building our store.
+### Step 2.1 - Creating appStore.js
+Imported configurestore from redux-toolkit.
+```js
+import { configureStore } from "@reduxjs/toolkit";
+
+const appStore = configureStore({});
+
+export default appStore;
+
+```
+
 # Notes
 
 ### Redux
