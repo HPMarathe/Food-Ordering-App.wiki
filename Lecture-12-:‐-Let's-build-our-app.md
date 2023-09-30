@@ -13,3 +13,7 @@ Why do we need slices?
 To keep data separate we make logical partitions & make different slices as per the this partitions.
 
 eg for cart - cartslice , for userinfo - userslice
+
+### How to read & write on redux-store.
+Write -When you click on the add button it dispatches an action which calls the function which modifies/updates the slice of the store.
+Read - Header component is subscribed to the store using a selector.Because of this the cart will be automagicallly update on the UI.
