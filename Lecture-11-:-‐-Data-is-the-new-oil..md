@@ -220,6 +220,35 @@ class About extends React.Component {
 export default About;
 
 ```
+### Updating the context
+
+You can wrap this UserContext.Provider to header so that the header parameters will only change.
+```js
+const AppLayout = () => {
+  const [userName, setUserName] = useState();
+  //authentication
+  useEffect(() => {
+    const data = {
+      name: "Hrushikesh Marathe",
+    };
+    setUserName(data.name);
+  }, []);
+
+  return (
+    <UserContext.Provider value={{ loggedInUser: userName }}>
+      {" "}
+      <Provider store={appStore}>
+        <div className="w-full no-scrollbar">
+          <Header />
+          <Outlet />
+        </div>
+      </Provider>
+    </UserContext.Provider>
+  );
+};
+
+
+```
 
 # Notes
 ## Higher order components
