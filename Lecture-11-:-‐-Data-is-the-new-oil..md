@@ -139,6 +139,87 @@ export default ItemList;
 
 ```
 
+## Creating React context 
+* Context solve the issue of the props drilling.
+* Context is a central store to keep data & you can read & write to this store.
+* In our application you can create multiple context such as UserContext and so on.
+### Step 1 - Create a UserContext in utils
+
+
+```js
+import { createContext } from "react";
+
+import React from "react";
+
+const UserContext = createContext({
+  loggedInUser: "Default User",
+});
+
+export default UserContext;
+
+```
+
+### Step 2 - Access this Usercontext
+
+* Now you can access this usercontext in any component.
+* You can access this data at any children level.
+* Dont put all of the data in context.Keep only most used data in the context so that you dont have to do props drilling.
+
+```js
+import { useContext } from "react";
+import UserContext from "../utils/UserContext";
+
+const Header = () => {
+  const { loggedInUser } = useContext(UserContext);
+  return (
+    <div className="flex justify-between bg-red-500 shadow-lg">
+      <div className="logo-container mx-4 px-6">
+        <img className="h-28 p-2" src={LOGO_URL} alt="" />
+      </div>
+      <div className=" py-11 mx-4 px-6">
+        <ul className="flex">
+          </button>
+          <li className="font-bold">{loggedInUser}</li>
+        </ul>
+      </div>
+    </div>
+  );
+};
+
+export default Header;
+
+```
+### Access context in class based component
+
+Use .Consumer over the context & import the context.
+```js
+import React from "react";
+import UserClass from "./UserClass";
+import UserContext from "../utils/UserContext";
+
+class About extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+
+  render() {
+    // console.log("parent render");
+    return (
+      <div>
+        <div>
+          LoggedIn User
+          <UserContext.Consumer>
+            {({ loggedInUser }) => <h1>{loggedInUser}</h1>}
+          </UserContext.Consumer>
+        </div>     
+      </div>
+    );
+  }
+}
+
+export default About;
+
+```
 
 # Notes
 ## Higher order components
@@ -197,3 +278,10 @@ Writing logic for promoted restaurant.
 
 If you know how to manage data layer you will make awesome projects.
 
+## Lifting the state up
+
+## Props Drilling
+
+## React context 
+Context solve the issue of the props drilling.
+Context is a central store to keep data & you can read & write to this store.
